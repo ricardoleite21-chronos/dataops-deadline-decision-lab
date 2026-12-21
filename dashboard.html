@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before the Deadline | DataOps decision lab</title>
+<style>
+:root{--ink:#162536;--muted:#4e5e6b;--paper:#f3f6f7;--teal:#096650;--mint:#d3fae5;--amber:#e8b157;--rule:#cbd8dc}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{background:#112639;color:white;padding:clamp(27px,5vw,65px) max(5vw,calc((100% - 1152px)/2))}
+.eyebrow{font-size:.78rem;letter-spacing:.17em;font-weight:750;text-transform:uppercase;color:#83e0bd}
+h1{font-size:clamp(2.7rem,7vw,6rem);line-height:.98;letter-spacing:-.065em;margin:.18em 0}h2{margin:0 0 12px;line-height:1.15}h3{margin:.4rem 0}p{margin:.35rem 0 1rem}
+header p{color:#d5e6eb;max-width:62ch;margin-bottom:0}.pill{display:inline-block;border:1px solid #71a69d;border-radius:999px;padding:.2em .75em;margin:.35em .35em .1em 0;color:#e1f3e9;font-size:.8rem}
+main,footer{max-width:1220px;padding:25px max(4vw,18px);margin:auto}
+.controls,.card{background:white;border:1px solid var(--rule);border-radius:15px;padding:18px 21px;margin:0 0 17px}
+.controls{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}label{font-weight:700;display:flex;flex-direction:column;font-size:.9rem;gap:5px}
+select,input{font:inherit;color:var(--ink);background:#f6faf8;border:1px solid #6f8b86;border-radius:7px;padding:.55rem}.small{font-size:.85rem;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.grid .card{padding:16px}.number{display:block;font-weight:800;letter-spacing:-.06em;font-size:clamp(1.6rem,4vw,3rem);line-height:1.1}
+#decision{background:var(--mint);border-color:#a3d9c1}#decision p:last-child{margin-bottom:0}
+.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:620px}td,th{padding:10px 9px;text-align:left;border-bottom:1px solid var(--rule)}
+thead th{font-size:.83rem;vertical-align:bottom}tr.chosen{background:#e6f8ee}.meter{height:6px;border-radius:9px;background:#e8eef0}.meter span{height:100%;display:block;background:var(--teal);border-radius:9px}.section{margin-top:8px}
+ol{padding-left:1.35em}li{padding:.15em 0}details{margin-bottom:14px}summary{cursor:pointer;font-weight:750}.a11y:focus-visible,:focus-visible{outline:3px solid #137d65;outline-offset:3px}
+footer{border-top:1px solid var(--rule);color:var(--muted);font-size:.84rem}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.grid .card{margin:0}.grid{margin-bottom:16px}}
+</style></head><body>
+<header><div class="eyebrow">Independent portfolio case · Ricardo Leite</div><h1>Before the<br>Deadline</h1><p>Pick one intervention for a fictional BI delivery team. Replay the same deadlines, compare the cost and decide what to trial first.</p><span class="pill">Four working weeks</span><span class="pill">Synthetic data only</span><span class="pill">Offline interactive report</span></header>
+<main><section class="controls" aria-label="Simulation controls">
+<label>Operating scenario<select id="scenario"><option value="handoff">Delayed hand-offs</option><option value="transient">Transient job errors</option><option value="shared-source">Recurring feeder delays</option></select></label>
+<label>Pilot budget (£)<input id="budget" type="number" min="0" max="5000" step="10" value="400"></label>
+<p class="small">The model chooses at most one change. Lower the cap to £200 to see the no-spend decision.</p>
+</section>
+<section class="card" id="decision" aria-live="polite"><div class="small">RECOMMENDED UNDER THESE ASSUMPTIONS</div><h2 id="winner">Loading replay</h2><p id="why"></p></section>
+<div class="grid"><section class="card"><span class="small">Critical deadlines missed</span><strong class="number" id="critical"></strong><span class="small" id="denominator"></span></section>
+<section class="card"><span class="small">Pilot cost</span><strong class="number" id="cost"></strong><span class="small">Fixed costs + costed labour</span></section>
+<section class="card"><span class="small">Critical misses avoided</span><strong class="number" id="saved"></strong><span class="small">Against the paired baseline</span></section></div>
+<section class="card"><h2>Compare the four choices</h2><div class="table-wrap" tabindex="0"><table><thead><tr>
+<th scope="col">Choice</th><th scope="col">Critical misses</th><th scope="col">All misses</th><th scope="col">Cases touched</th><th scope="col">Response time used</th><th scope="col">Pilot cost</th><th scope="col">Affordable?</th>
+</tr></thead><tbody id="rows"></tbody></table></div><p class="small">Response time excludes initial set-up; the price includes it. An upstream case touched is a delivery covered by the same fix, not a separate manual intervention.</p></section>
+<section class="card"><h2>When an early warning is not enough</h2><p id="blocked"></p><p id="alert-quality"></p></section>
+<section class="card"><details><summary>How to read this replay</summary><ol><li>Each option is tested against the same 160 deliveries in the selected setting. Exactly-on-time deliveries meet the deadline.</li><li>The rule minimises critical misses within budget. Ties go to the cheaper option. An option that does not beat the baseline is not funded.</li><li>All values, including prices and assumed intervention effects, are illustrative. This is not a measured saving, validated forecast or production policy.</li></ol></details><details><summary>How the Business Fundamentals modules informed the case</summary><p>Business-case development shaped the alternatives; customer focus defined the deadline; finance framed the spending cap; marketing shaped the explanation; performance measurement defined the scorecard; negotiation clarified responsibilities and stop conditions.</p><p>Independent portfolio project. Not an official programme assignment or an endorsement.</p></details></section>
+<noscript>JavaScript is needed for the interactive controls. The repository provides a static JSON scorecard and an executive brief.</noscript></main>
+<footer>Ricardo Leite · Before the Deadline · No employer data, live systems or external dashboard dependencies</footer>
+<script type="application/json" id="dataset">{"metrics":{"handoff":{"baseline":{"scheduled":160,"critical":80,"late":67,"critical_late":34,"avoided":0,"critical_avoided":0,"actions":0,"unnecessary_warnings":0,"warnings_still_late":0,"manual_minutes":0,"cost":0.0},"warn":{"scheduled":160,"critical":80,"late":50,"critical_late":22,"avoided":17,"critical_avoided":12,"actions":33,"unnecessary_warnings":3,"warnings_still_late":13,"manual_minutes":231,"cost":314.0},"retry":{"scheduled":160,"critical":80,"late":58,"critical_late":29,"avoided":9,"critical_avoided":5,"actions":9,"unnecessary_warnings":0,"warnings_still_late":0,"manual_minutes":36,"cost":269.0},"upstream":{"scheduled":160,"critical":80,"late":57,"critical_late":29,"avoided":10,"critical_avoided":5,"actions":10,"unnecessary_warnings":0,"warnings_still_late":0,"manual_minutes":0,"cost":336.67}},"transient":{"baseline":{"scheduled":160,"critical":80,"late":73,"critical_late":41,"avoided":0,"critical_avoided":0,"actions":0,"unnecessary_warnings":0,"warnings_still_late":0,"manual_minutes":0,"cost":0.0},"warn":{"scheduled":160,"critical":80,"late":67,"critical_late":36,"avoided":6,"critical_avoided":5,"actions":22,"unnecessary_warnings":2,"warnings_still_late":14,"manual_minutes":154,"cost":262.67},"retry":{"scheduled":160,"critical":80,"late":44,"critical_late":23,"avoided":29,"critical_avoided":18,"actions":29,"unnecessary_warnings":0,"warnings_still_late":0,"manual_minutes":116,"cost":322.33},"upstream":{"scheduled":160,"critical":80,"late":64,"critical_late":36,"avoided":9,"critical_avoided":5,"actions":9,"unnecessary_warnings":0,"warnings_still_late":0,"manual_minutes":0,"cost":336.67}},"shared-source":{"baseline":{"scheduled":160,"critical":80,"late":66,"critical_late":32,"avoided":0,"critical_avoided":0,"actions":0,"unnecessary_warnings":0,"warnings_still_late":0,"manual_minutes":0,"cost":0.0},"warn":{"scheduled":160,"critical":80,"late":65,"critical_late":31,"avoided":1,"critical_avoided":1,"actions":34,"unnecessary_warnings":3,"warnings_still_late":30,"manual_minutes":238,"cost":318.67},"retry":{"scheduled":160,"critical":80,"late":59,"critical_late":30,"avoided":7,"critical_avoided":2,"actions":7,"unnecessary_warnings":0,"warnings_still_late":0,"manual_minutes":28,"cost":263.67},"upstream":{"scheduled":160,"critical":80,"late":22,"critical_late":12,"avoided":44,"critical_avoided":20,"actions":44,"unnecessary_warnings":0,"warnings_still_late":0,"manual_minutes":0,"cost":336.67}}},"detail":[{"scenario":"handoff","run":"D01-01","day":1,"critical":true,"kind":"blocked","due":245,"ready":261,"base":296,"error":null,"safe":false,"family":"","policy":"warn","final":296,"action":"warning","minutes":7,"lead":45},{"scenario":"transient","run":"D01-01","day":1,"critical":true,"kind":"blocked","due":245,"ready":261,"base":296,"error":null,"safe":false,"family":"","policy":"warn","final":296,"action":"warning","minutes":7,"lead":45},{"scenario":"shared-source","run":"D01-01","day":1,"critical":true,"kind":"blocked","due":245,"ready":261,"base":296,"error":null,"safe":false,"family":"","policy":"warn","final":296,"action":"warning","minutes":7,"lead":45}],"labels":{"baseline":"No change","warn":"Earlier warning","retry":"Targeted retries","upstream":"Upstream fix"},"seed":41107}</script><script>
+const dataset=JSON.parse(document.getElementById("dataset").textContent);
+const el=(id)=>document.getElementById(id);
+const pounds=(x)=>new Intl.NumberFormat("en-GB",{style:"currency",currency:"GBP",maximumFractionDigits:2}).format(x);
+const time=(m)=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const cell=(row,t,tag="td")=>{const d=document.createElement(tag);d.textContent=t;if(tag==="th")d.scope="row";row.appendChild(d);return d};
+function render(){
+ const scenario=el("scenario").value; const cap=el("budget").valueAsNumber;
+ const budget=Number.isFinite(cap)&& cap>=0 ? cap : 0;
+ const data=dataset.metrics[scenario], baseline=data.baseline;
+ const entries=Object.entries(data);
+ const ranked=entries.filter(([key,x])=>key!=="baseline"&&x.cost<=budget&&x.critical_late<baseline.critical_late)
+   .sort(([a,x],[b,y])=>x.critical_late-y.critical_late||x.cost-y.cost||a.localeCompare(b));
+ const key=ranked[0]?.[0]??"baseline", v=data[key];
+ el("winner").textContent=dataset.labels[key];
+ el("why").textContent=key==="baseline"
+  ?"No affordable intervention improves on the baseline at "+pounds(budget)+". Observe the causes before committing budget."
+  :"Best critical-deadline result within "+pounds(budget)+": "+baseline.critical_late+" → "+v.critical_late+" misses at "+pounds(v.cost)+".";
+ el("critical").textContent=v.critical_late; el("denominator").textContent="Out of "+v.critical+" critical deliveries";
+ el("cost").textContent=pounds(v.cost);el("saved").textContent=v.critical_avoided;
+ el("rows").replaceChildren();
+ for(const [p,x] of entries){
+  const rr=document.createElement("tr");if(p===key)rr.className="chosen";
+  cell(rr,dataset.labels[p]+(p===key?" • Selected":""),"th");
+  const c=cell(rr,String(x.critical_late));
+  const bar=document.createElement("div");bar.className="meter";bar.setAttribute("aria-hidden","true");
+  const fill=document.createElement("span");fill.style.width=(100*x.critical_late/x.critical)+"%";bar.appendChild(fill);c.appendChild(bar);
+  for(const value of [x.late,x.actions,x.manual_minutes+" min",pounds(x.cost),x.cost<=budget?"Yes":"No"])cell(rr,String(value));
+  el("rows").appendChild(rr);
+ }
+ const e=dataset.detail.find(x=>x.scenario===scenario&&x.policy==="warn"&&x.run==="D01-01");
+ el("blocked").textContent=e.run+": warning at "+time(e.due-e.lead)+", deadline at "+time(e.due)+", delivery at "+time(e.final)+". The source was not ready; the warning gave "+e.lead+" minutes of notice but did not prevent the miss.";
+ el("alert-quality").textContent="Across this scenario: "+data.warn.actions+" warnings, "+data.warn.unnecessary_warnings+" for deliveries that would have met the deadline, and "+data.warn.warnings_still_late+" warned deliveries that still missed.";
+}
+el("scenario").addEventListener("change",render);el("budget").addEventListener("input",render);render();
+</script></body></html>

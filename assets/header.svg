@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 290" role="img" aria-label="Before the Deadline">
+<defs><linearGradient id="g"><stop stop-color="#112639"/><stop offset="1" stop-color="#16464a"/></linearGradient><pattern id="p" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M0 25V0h25" fill="none" stroke="#352" stroke-opacity=".34"/></pattern></defs>
+<rect width="1200" height="290" rx="23" fill="url(#g)"/><rect x="740" y="20" width="400" height="250" fill="url(#p)"/>
+<path d="M775 210h72v-38h74v-42h95v-31h101" stroke="#88e4bd" stroke-width="6" fill="none"/><circle cx="1016" cy="99" r="8" fill="#ffc97d"/><path d="M1016 53v174" stroke="#ffc97d" stroke-opacity=".65" stroke-dasharray="6 6"/>
+<g font-family="system-ui, sans-serif"><text x="60" y="73" fill="#91e9c8" font-size="19" letter-spacing="6">RICARDO LEITE • INDEPENDENT PORTFOLIO</text><text x="56" y="163" fill="#fff" font-weight="750" font-size="69" letter-spacing="-3">Before the Deadline</text><text x="59" y="219" fill="#d6e6e7" font-size="27">A decision lab for data operations</text></g></svg>

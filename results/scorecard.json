@@ -1,0 +1,164 @@
+{
+  "handoff": {
+    "baseline": {
+      "scheduled": 160,
+      "critical": 80,
+      "late": 67,
+      "critical_late": 34,
+      "avoided": 0,
+      "critical_avoided": 0,
+      "actions": 0,
+      "unnecessary_warnings": 0,
+      "warnings_still_late": 0,
+      "manual_minutes": 0,
+      "cost": 0.0
+    },
+    "warn": {
+      "scheduled": 160,
+      "critical": 80,
+      "late": 50,
+      "critical_late": 22,
+      "avoided": 17,
+      "critical_avoided": 12,
+      "actions": 33,
+      "unnecessary_warnings": 3,
+      "warnings_still_late": 13,
+      "manual_minutes": 231,
+      "cost": 314.0
+    },
+    "retry": {
+      "scheduled": 160,
+      "critical": 80,
+      "late": 58,
+      "critical_late": 29,
+      "avoided": 9,
+      "critical_avoided": 5,
+      "actions": 9,
+      "unnecessary_warnings": 0,
+      "warnings_still_late": 0,
+      "manual_minutes": 36,
+      "cost": 269.0
+    },
+    "upstream": {
+      "scheduled": 160,
+      "critical": 80,
+      "late": 57,
+      "critical_late": 29,
+      "avoided": 10,
+      "critical_avoided": 5,
+      "actions": 10,
+      "unnecessary_warnings": 0,
+      "warnings_still_late": 0,
+      "manual_minutes": 0,
+      "cost": 336.67
+    }
+  },
+  "transient": {
+    "baseline": {
+      "scheduled": 160,
+      "critical": 80,
+      "late": 73,
+      "critical_late": 41,
+      "avoided": 0,
+      "critical_avoided": 0,
+      "actions": 0,
+      "unnecessary_warnings": 0,
+      "warnings_still_late": 0,
+      "manual_minutes": 0,
+      "cost": 0.0
+    },
+    "warn": {
+      "scheduled": 160,
+      "critical": 80,
+      "late": 67,
+      "critical_late": 36,
+      "avoided": 6,
+      "critical_avoided": 5,
+      "actions": 22,
+      "unnecessary_warnings": 2,
+      "warnings_still_late": 14,
+      "manual_minutes": 154,
+      "cost": 262.67
+    },
+    "retry": {
+      "scheduled": 160,
+      "critical": 80,
+      "late": 44,
+      "critical_late": 23,
+      "avoided": 29,
+      "critical_avoided": 18,
+      "actions": 29,
+      "unnecessary_warnings": 0,
+      "warnings_still_late": 0,
+      "manual_minutes": 116,
+      "cost": 322.33
+    },
+    "upstream": {
+      "scheduled": 160,
+      "critical": 80,
+      "late": 64,
+      "critical_late": 36,
+      "avoided": 9,
+      "critical_avoided": 5,
+      "actions": 9,
+      "unnecessary_warnings": 0,
+      "warnings_still_late": 0,
+      "manual_minutes": 0,
+      "cost": 336.67
+    }
+  },
+  "shared-source": {
+    "baseline": {
+      "scheduled": 160,
+      "critical": 80,
+      "late": 66,
+      "critical_late": 32,
+      "avoided": 0,
+      "critical_avoided": 0,
+      "actions": 0,
+      "unnecessary_warnings": 0,
+      "warnings_still_late": 0,
+      "manual_minutes": 0,
+      "cost": 0.0
+    },
+    "warn": {
+      "scheduled": 160,
+      "critical": 80,
+      "late": 65,
+      "critical_late": 31,
+      "avoided": 1,
+      "critical_avoided": 1,
+      "actions": 34,
+      "unnecessary_warnings": 3,
+      "warnings_still_late": 30,
+      "manual_minutes": 238,
+      "cost": 318.67
+    },
+    "retry": {
+      "scheduled": 160,
+      "critical": 80,
+      "late": 59,
+      "critical_late": 30,
+      "avoided": 7,
+      "critical_avoided": 2,
+      "actions": 7,
+      "unnecessary_warnings": 0,
+      "warnings_still_late": 0,
+      "manual_minutes": 28,
+      "cost": 263.67
+    },
+    "upstream": {
+      "scheduled": 160,
+      "critical": 80,
+      "late": 22,
+      "critical_late": 12,
+      "avoided": 44,
+      "critical_avoided": 20,
+      "actions": 44,
+      "unnecessary_warnings": 0,
+      "warnings_still_late": 0,
+      "manual_minutes": 0,
+      "cost": 336.67
+    }
+  }
+}
