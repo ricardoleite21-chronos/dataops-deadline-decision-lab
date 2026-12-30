@@ -40,6 +40,14 @@ python -m unittest discover -s tests -v
 
 The default seed is 41107. Use `--seed` for sensitivity checks; the published brief refers only to the default seed. The script writes the HTML, JSON and row-level CSV. The dashboard needs a browser with JavaScript.
 
+## Quality checks
+
+[![Replay checks](https://github.com/ricardoleite21-chronos/dataops-deadline-decision-lab/actions/workflows/checks.yml/badge.svg)](https://github.com/ricardoleite21-chronos/dataops-deadline-decision-lab/actions/workflows/checks.yml)
+
+Local verification (30 December 2026): **14/14 Python tests passed; 100% Python statement coverage (117/117)**. Two regression tests exercise the CLI, confirm the published outputs byte-for-byte, and reconcile an alternative seed against SQLite metrics. The existing Node DOM harness checks six dashboard interaction paths and offline loading. This is not a claim of full browser or production-system coverage.
+
+GitHub Actions checks Python 3.11 and 3.12, enforces the coverage threshold, runs the dashboard harness and checks that regeneration leaves the published artifacts unchanged. Remote execution status is shown by the live badge above.
+
 ## Learning context
 
 The case is independent work by **Ricardo Leite**, informed by the Business Fundamentals track of the **Santander Open Academy: Business for All Program 2026**. The programme credential was issued by Harvard Business Impact. Six module certificates are listed in the evidence index with their original titles. This is not an official assignment, endorsement, degree, or English-proficiency credential. No employer or customer data is included.
